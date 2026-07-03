@@ -13,10 +13,10 @@ export class CardStyleDirective implements OnChanges {
 
   ngOnChanges() {
     if (this.status === 'free') {
-      this.r.setStyle(this.el.nativeElement, 'border-left', '5px solid #4CAF50'); // green
+      this.r.setStyle(this.el.nativeElement, 'border-left', '5px solid #4CAF50'); 
       this.r.setStyle(this.el.nativeElement, 'background', '#e9ffe9');
     } else if (this.status === 'busy') {
-      this.r.setStyle(this.el.nativeElement, 'border-left', '5px solid #ff5252'); // red
+      this.r.setStyle(this.el.nativeElement, 'border-left', '5px solid #ff5252'); 
       this.r.setStyle(this.el.nativeElement, 'background', '#ffe9e9');
     }
   }

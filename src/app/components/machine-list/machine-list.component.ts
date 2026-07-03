@@ -1,4 +1,3 @@
-// src/app/components/machine-list/machine-list.component.ts
 import { Component, OnInit } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Machine } from '../../models/machine.model';
@@ -12,7 +11,6 @@ import { MachineService } from '../../services/machine.service';
 export class MachineListComponent implements OnInit {
   machines$!: Observable<Machine[]>;
 
-  // modal state
   showReserveModal = false;
   modalMachineId?: number;
 
