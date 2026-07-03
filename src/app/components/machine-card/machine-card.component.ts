@@ -1,4 +1,3 @@
-// src/app/components/machine-card/machine-card.component.ts
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Machine } from '../../models/machine.model';
 import { MachineService } from '../../services/machine.service';

@@ -23,6 +23,7 @@ import { CardStyleDirective } from './directives/card-style.directive';
     BrowserModule,
     FormsModule
   ],
+  exports: [CardStyleDirective],
   providers: [],
   bootstrap: [AppComponent]
 })

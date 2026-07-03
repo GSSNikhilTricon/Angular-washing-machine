@@ -1,4 +1,3 @@
-// src/app/services/machine.service.ts
 import { ToastService } from './toast.service';
 import { Injectable, OnDestroy } from '@angular/core';
 import { BehaviorSubject, interval, Subscription } from 'rxjs';
@@ -17,7 +16,6 @@ export class MachineService implements OnDestroy {
     private tickerSub: Subscription;
 
     constructor(private toast: ToastService) {
-        // check every 1 seconds so UI updates reasonably without heavy timers
         this.tickerSub = interval(1000).subscribe(() => this.checkAndAdvance());
 
         if (Notification && Notification.permission === 'default') {
@@ -44,9 +42,7 @@ export class MachineService implements OnDestroy {
             m.endTime = new Date(Date.now() + durationMinutes * 1000).toISOString();
             m.slotDurationMinutes = durationMinutes;
         } else {
-            // push to queue
             m.queue.push(name);
-            // store the slot duration preference for queued users (optional)
             if (!m.slotDurationMinutes) m.slotDurationMinutes = durationMinutes;
         }
 
@@ -62,7 +58,6 @@ export class MachineService implements OnDestroy {
     }
 
     skipCurrent(machineId: number) {
-        // admin action to skip current user (useful for testing)
         const machines = this.getMachinesSnapshot();
         const m = machines.find(x => x.id === machineId);
         if (!m) return;
@@ -79,7 +74,6 @@ export class MachineService implements OnDestroy {
             if (m.status === 'busy' && m.endTime) {
                 const end = new Date(m.endTime);
                 if (now >= end) {
-                    // time's up → advance
                     this.advanceMachine(m);
                     changed = true;
                 }
@@ -123,10 +117,10 @@ export class MachineService implements OnDestroy {
             const raw = localStorage.getItem(STORAGE_KEY);
             if (raw) {
                 const parsed = JSON.parse(raw) as Machine[];
-                // defensive: ensure 2 machines exist with ids 1 and 2
                 return this.ensureTwoMachines(parsed);
             }
-        } catch {
+        } catch (err) {
+            console.error(err)
             // ignore
         }
         return this.ensureTwoMachines([]);
@@ -143,10 +137,8 @@ export class MachineService implements OnDestroy {
     }
 
     private sendDoneNotification(machineName: string, user: string) {
-        // toast
         this.toast.show(`${machineName} is free now! (previous: ${user})`);
 
-        // browser notification
         if (Notification && Notification.permission === 'granted') {
             new Notification(`${machineName} is now free`, {
                 body: `${user}'s laundry is done.`,

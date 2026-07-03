@@ -1,16 +1,11 @@
-<!-- src/app/components/machine-card/machine-card.component.html -->
-<div 
-  appCard
-  [status]="machine.status"
-
-  >
+<div appCard [status]="machine.status">
   <h3>{{ machine.name }}</h3>
   <p>Status: <strong>{{ machine.status | titlecase }}</strong></p>
 
   <div *ngIf="machine.status === 'busy'">
     <p>Current: {{ machine.currentUser }}</p>
     <p *ngIf="machine.endTime">Ends in: {{ getRemainingMinutes() }} secs</p>
-    <button (click)="adminSkip()" class="small">Skip (admin)</button>
+    <button (click)="adminSkip()" class="small skip">Skip (admin)</button>
   </div>
 
   <div *ngIf="machine.status === 'free'">
