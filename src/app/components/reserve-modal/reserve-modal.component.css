@@ -1,20 +1,35 @@
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.35);
+  background: var(--overlay-color);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 80;
 }
 .modal {
-  background: white;
+  background: var(--surface-color);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
   padding: 16px;
   border-radius: 8px;
   width: 320px;
   max-width: 94%;
 }
 .modal label { display:block; margin: 8px 0; }
-.modal input { width:100%; padding: 6px; margin-top:6px; box-sizing: border-box; }
+.modal input {
+  width:100%;
+  padding: 6px;
+  margin-top:6px;
+  box-sizing: border-box;
+  border: 1px solid var(--border-color);
+  background: var(--surface-color);
+  color: var(--text-color);
+}
 .buttons { display:flex; gap:8px; justify-content:flex-end; margin-top:12px; }
 button.primary { padding: 8px 12px; border-radius:6px; }
+button {
+  background: var(--surface-color);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+}

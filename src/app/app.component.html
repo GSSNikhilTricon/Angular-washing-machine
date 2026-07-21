@@ -1,2 +1,10 @@
-<!-- <app-machine-list></app-machine-list>
-<app-toast-list></app-toast-list> -->
+<div class="app-shell">
+	<header class="topbar">
+		<button class="theme-toggle" (click)="toggleTheme()" type="button">
+			{{ isDarkMode ? 'Light mode' : 'Dark mode' }}
+		</button>
+	</header>
+
+	<app-machine-list></app-machine-list>
+	<app-toast-list></app-toast-list>
+</div>
