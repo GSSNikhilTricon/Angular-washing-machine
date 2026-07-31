@@ -1,5 +1,7 @@
 .app-shell {
 	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
 }
 
 .topbar {
@@ -30,4 +32,38 @@
 
 .theme-toggle:hover {
 	opacity: 0.9;
+}
+
+.site-footer {
+	margin-top: auto;
+	padding: 14px 16px;
+	border-top: 1px solid var(--border-color);
+	background: var(--surface-color);
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+.footer-copy {
+	margin: 0;
+	font-size: 0.9rem;
+	color: var(--muted-text-color, var(--text-color));
+}
+
+.footer-socials {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.social-link {
+	text-decoration: none;
+	color: var(--accent-color, var(--text-color));
+	font-size: 0.9rem;
+}
+
+.social-link:hover {
+	text-decoration: underline;
 }
