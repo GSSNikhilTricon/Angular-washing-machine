@@ -12,3 +12,32 @@
 h1 {
   text-align: center;
 }
+
+@media (max-width: 768px) {
+  .container {
+    margin: 14px auto;
+    padding: 10px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    margin: 10px auto;
+    padding: 8px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  h1 {
+    margin: 8px 0 12px;
+    font-size: 1.15rem;
+  }
+}
