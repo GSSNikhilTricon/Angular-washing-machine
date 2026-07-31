@@ -7,21 +7,30 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./app.component.css']
 })
 export class AppComponent implements OnInit {
-  isDarkMode = false;
+  readonly themes = ['light', 'dark', 'ocean', 'forest'];
+  currentTheme = 'light';
+
+  get themeLabel(): string {
+    return this.currentTheme.charAt(0).toUpperCase() + this.currentTheme.slice(1);
+  }
 
   ngOnInit(): void {
-    const storedTheme = localStorage.getItem('theme');
-    this.isDarkMode = storedTheme === 'dark';
+    const stored = localStorage.getItem('theme');
+    this.currentTheme = this.themes.includes(stored!) ? stored! : 'light';
     this.applyTheme();
   }
 
   toggleTheme(): void {
-    this.isDarkMode = !this.isDarkMode;
+    const idx = this.themes.indexOf(this.currentTheme);
+    this.currentTheme = this.themes[(idx + 1) % this.themes.length];
     this.applyTheme();
-    localStorage.setItem('theme', this.isDarkMode ? 'dark' : 'light');
+    localStorage.setItem('theme', this.currentTheme);
   }
 
   private applyTheme(): void {
-    document.body.classList.toggle('dark-mode', this.isDarkMode);
+    document.body.classList.remove(...this.themes.map(t => 'theme-' + t));
+    if (this.currentTheme !== 'light') {
+      document.body.classList.add('theme-' + this.currentTheme);
+    }
   }
 }
